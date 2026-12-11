@@ -33,6 +33,39 @@ All figures shown in the UI are computed from real backend results for a selecte
 
 ---
 
+## Product Screenshots
+
+All screenshots below are captured from a real analyzed batch (30 demo restaurant reviews) processed by the FastAPI backend with the TAG-BERT model — no mock interfaces or generated images.
+
+<table>
+<tr>
+<td align="center" width="50%"><strong>Overview</strong><br><img src="docs/screenshots/overview.png" alt="Overview" width="440"><br><em>Aggregated KPIs and sentiment distribution for the current batch.</em></td>
+<td align="center" width="50%"><strong>Aspect Analysis</strong><br><img src="docs/screenshots/aspect-analysis.png" alt="Aspect Analysis" width="440"><br><em>Aspect ranking with positive / negative sentiment breakdown.</em></td>
+</tr>
+<tr>
+<td align="center" width="50%"><strong>Review Explorer</strong><br><img src="docs/screenshots/review-explorer.png" alt="Review Explorer" width="440"><br><em>Browse original reviews with sentiment and aspect tags.</em></td>
+<td align="center" width="50%"><strong>Issue Alerts</strong><br><img src="docs/screenshots/issue-alerts.png" alt="Issue Alerts" width="440"><br><em>Recurring negative feedback grouped into attention-worthy issues.</em></td>
+</tr>
+<tr>
+<td align="center" width="50%"><strong>Action Tracking</strong><br><img src="docs/screenshots/action-tracking.png" alt="Action Tracking" width="440"><br><em>Create and track improvement tasks locally in the browser.</em></td>
+<td align="center" width="50%"><strong>Reports</strong><br><img src="docs/screenshots/reports.png" alt="Reports" width="440"><br><em>Generate and export an insight report as PDF.</em></td>
+</tr>
+<tr>
+<td align="center" width="50%"><strong>Aspect Summary</strong><br><img src="docs/screenshots/overview-aspect-summary.png" alt="Aspect Summary" width="440"><br><em>Per-aspect review counts and sentiment ratios at a glance.</em></td>
+<td align="center" width="50%"><strong>Sentiment Distribution</strong><br><img src="docs/screenshots/aspect-sentiment-distribution.png" alt="Sentiment Distribution" width="440"><br><em>Positive / negative share across all extracted aspects.</em></td>
+</tr>
+<tr>
+<td align="center" width="50%"><strong>Alerts &amp; Batches</strong><br><img src="docs/screenshots/overview-alerts-and-batches.png" alt="Alerts and Batches" width="440"><br><em>Top recurring issues and the recent analysis batch history.</em></td>
+<td align="center" width="50%"><strong>Top Feedback</strong><br><img src="docs/screenshots/aspect-feedback-highlights.png" alt="Top Feedback" width="440"><br><em>Highest-ranked positive and negative aspects side by side.</em></td>
+</tr>
+<tr>
+<td align="center" width="50%"><strong>Aspect Filter</strong><br><img src="docs/screenshots/review-explorer-aspect-filter.png" alt="Aspect Filter" width="440"><br><em>Filter the review list by aspect and sentiment.</em></td>
+<td align="center" width="50%"></td>
+</tr>
+</table>
+
+---
+
 ## 3. Technology Stack
 
 - **Frontend:** React 18, TypeScript, Vite, plain CSS
