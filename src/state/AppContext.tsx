@@ -41,6 +41,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
     void refreshHealth()
   }, [refreshHealth])
 
+  // 后端可能在前端之后启动，或模型需要一段时间加载。
+  // health 未就绪（请求失败或模型未加载）时定时重试，后端恢复后自动解除上传门禁，
+  // 避免"页面已打开、后端随后才就绪"时 Upload 按钮永久禁用且无反馈。
+  // 就绪后停止轮询，不制造无意义请求；组件卸载时清理定时器。
+  useEffect(() => {
+    const modelReady = health?.status === 'ok' && health.model_loaded
+    if (modelReady) return
+    const timer = window.setInterval(() => { void refreshHealth() }, 3000)
+    return () => window.clearInterval(timer)
+  }, [health, refreshHealth])
+
   const showToast = useCallback((message: string) => {
     setToast(message)
     window.setTimeout(() => setToast((current) => (current === message ? null : current)), 3500)

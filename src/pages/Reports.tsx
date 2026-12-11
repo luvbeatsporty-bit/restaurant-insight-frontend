@@ -422,9 +422,9 @@ export default function Reports() {
                   <div className="report-chart">
                     <ResponsiveContainer width="100%" height={200}>
                       <BarChart data={report.sentiments} margin={{ top: 4, right: 20, bottom: 4, left: 4 }}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#e5e9f0" />
-                        <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#5a6678' }} />
-                        <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#8b96a7' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e7eaec" />
+                        <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#6b757a' }} />
+                        <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#858d92' }} />
                         <Tooltip formatter={(value: number) => `${value} 个实例`} />
                         <Bar dataKey="count" radius={[4, 4, 0, 0]} barSize={42}>
                           {report.sentiments.map((entry) => (

@@ -54,10 +54,10 @@ export const SENTIMENT_LABEL: Record<Sentiment, string> = {
 }
 
 export const SENTIMENT_COLOR: Record<Sentiment, string> = {
-  positive: '#16a34a',
-  negative: '#dc2626',
-  neutral: '#94a3b8',
-  conflict: '#7c3aed',
+  positive: '#4f8068',
+  negative: '#b45b56',
+  neutral: '#98a1a4',
+  conflict: '#7a6f96',
 }
 
 export interface ReportSentimentRow {

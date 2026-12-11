@@ -37,10 +37,10 @@ import { useOverviewData } from '../state/useOverviewData'
 import type { Sentiment } from '../types/api'
 
 const SENTIMENT_META: Record<Sentiment, { label: string; color: string }> = {
-  positive: { label: 'Positive 正面', color: '#16a34a' },
-  negative: { label: 'Negative 负面', color: '#dc2626' },
-  neutral: { label: 'Neutral 中性', color: '#94a3b8' },
-  conflict: { label: 'Conflict 冲突', color: '#7c3aed' },
+  positive: { label: 'Positive 正面', color: '#4f8068' },
+  negative: { label: 'Negative 负面', color: '#b45b56' },
+  neutral: { label: 'Neutral 中性', color: '#98a1a4' },
+  conflict: { label: 'Conflict 冲突', color: '#7a6f96' },
 }
 
 const TOP_LIMIT = 10
@@ -396,9 +396,9 @@ export default function AspectAnalysis() {
                 <div className="aspect-chart">
                   <ResponsiveContainer width="100%" height={Math.max(240, chartData.length * 34)}>
                     <BarChart data={chartData} layout="vertical" margin={{ top: 4, right: 20, bottom: 4, left: 8 }}>
-                      <CartesianGrid horizontal={false} stroke="#e5e9f0" />
-                      <XAxis type="number" domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fill: '#8b96a7' }} />
-                      <YAxis type="category" dataKey="aspect" width={110} tick={{ fontSize: 11, fill: '#5a6678' }} />
+                      <CartesianGrid horizontal={false} stroke="#e7eaec" />
+                      <XAxis type="number" domain={[0, 100]} tickFormatter={(v: number) => `${v}%`} tick={{ fontSize: 11, fill: '#858d92' }} />
+                      <YAxis type="category" dataKey="aspect" width={110} tick={{ fontSize: 11, fill: '#6b757a' }} />
                       <Tooltip
                         formatter={(value: number, _name: string, props: { payload?: { total: number } }) => {
                           const total = props?.payload?.total ?? 0

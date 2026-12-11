@@ -7,7 +7,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  AlertCircle, CheckCircle2, ChevronRight, FileSpreadsheet, Loader2, RefreshCw,
+  AlertCircle, ArrowRight, CheckCircle2, ChevronRight, FileSpreadsheet, Loader2, RefreshCw,
   Trash2, UploadCloud, X,
 } from 'lucide-react'
 import { PageHeader } from '../components/common/PageHeader'
@@ -73,6 +73,14 @@ export default function DataManagement() {
     () => computeBatchDetailCounts(extractResultReviews(details.result)),
     [details.result],
   )
+  // 上传完成卡片展示后端真实返回的数量：评论数 = results.length，方面实例数 = Σ aspects.length。
+  const uploadCounts = useMemo(() => {
+    const rows = uploadState.result?.results ?? []
+    return {
+      reviews: rows.length,
+      aspects: rows.reduce((sum, row) => sum + (row.aspects?.length ?? 0), 0),
+    }
+  }, [uploadState.result])
   const resultAvailability = classifyResultAvailability(
     details.job?.status ?? detailBatch?.status ?? null,
     details.result !== null,
@@ -230,7 +238,11 @@ export default function DataManagement() {
             onClick={() => { void handleUpload() }}
           >
             {uploadBusy ? <Loader2 size={15} className="spin" /> : <UploadCloud size={15} />}
-            Upload CSV
+            {uploadState.phase === 'uploading'
+              ? '上传中…'
+              : uploadState.phase === 'analyzing' || uploadState.phase === 'fetching'
+                ? '分析中…'
+                : 'Upload CSV'}
           </button>
           {selection && !uploadBusy && (
             <button type="button" className="btn btn--secondary" onClick={() => {
@@ -240,6 +252,13 @@ export default function DataManagement() {
             </button>
           )}
         </div>
+
+        {uploadBusy && (
+          <div className="flow-alert flow-alert--busy" role="status">
+            <Loader2 size={16} className="spin" />
+            <span>{uploadState.message}</span>
+          </div>
+        )}
 
         {uploadState.phase === 'error' && uploadState.error && (
           <div className="flow-alert flow-alert--error" role="alert">
@@ -252,21 +271,53 @@ export default function DataManagement() {
         )}
 
         {doneBatchId && (
-          <div className="dm-upload-result" role="status">
-            <div className="dm-upload-result__head">
-              <CheckCircle2 size={16} /> 上传与分析均已完成（状态来自后端，不是仅上传成功）
+          <section className="upload-summary" role="status" aria-label="分析完成摘要">
+            <div className="upload-summary__hero">
+              <div className="upload-summary__badge"><CheckCircle2 size={22} /></div>
+              <div className="upload-summary__intro">
+                <h3 className="upload-summary__title">分析已完成</h3>
+                <p className="upload-summary__subtitle">
+                  评论已上传，模型分析已完成。以下是本次分析的真实结果，可继续查看完整报告。
+                </p>
+              </div>
             </div>
-            <div className="dm-kv">
-              <span>Batch ID</span><code>{doneBatchId}</code>
-              <span>后端创建时间</span><b>{formatCreatedAt(uploadedAt)}</b>
-              <span>分析状态</span><span className="status-chip status-chip--completed">Completed</span>
-              <span>评论数量</span><b>{uploadState.message}</b>
+
+            <div className="upload-summary__stats">
+              <div className="upload-summary__stat">
+                <span className="upload-summary__stat-value">{uploadCounts.reviews.toLocaleString('en-US')}</span>
+                <span className="upload-summary__stat-label">已分析评论</span>
+                <span className="upload-summary__stat-unit">条评论</span>
+              </div>
+              <div className="upload-summary__stat">
+                <span className="upload-summary__stat-value">{uploadCounts.aspects.toLocaleString('en-US')}</span>
+                <span className="upload-summary__stat-label">识别出的方面实例</span>
+                <span className="upload-summary__stat-unit">个方面</span>
+              </div>
             </div>
-            <div className="dm-upload-result__links">
-              <Link className="dm-link" to={`/?batch_id=${encodeURIComponent(doneBatchId)}`} onClick={() => batch.setCurrentBatch(doneBatchId)}>Open Overview</Link>
-              <Link className="dm-link" to={`/reviews?batch_id=${encodeURIComponent(doneBatchId)}`} onClick={() => batch.setCurrentBatch(doneBatchId)}>View Reviews</Link>
+
+            <div className="upload-summary__actions">
+              <Link
+                className="btn btn--primary"
+                to={`/?batch_id=${encodeURIComponent(doneBatchId)}`}
+                onClick={() => batch.setCurrentBatch(doneBatchId)}
+              >
+                查看经营概览 <ArrowRight size={15} />
+              </Link>
+              <Link
+                className="btn btn--secondary"
+                to={`/reviews?batch_id=${encodeURIComponent(doneBatchId)}`}
+                onClick={() => batch.setCurrentBatch(doneBatchId)}
+              >
+                查看评论明细 <ArrowRight size={15} />
+              </Link>
             </div>
-          </div>
+
+            <div className="upload-summary__meta">
+              <span>Batch ID：<code>{doneBatchId}</code></span>
+              <span>创建时间：{formatCreatedAt(uploadedAt)}</span>
+              <span className="status-chip status-chip--completed">Completed</span>
+            </div>
+          </section>
         )}
 
         {!modelReady && !healthLoading && (

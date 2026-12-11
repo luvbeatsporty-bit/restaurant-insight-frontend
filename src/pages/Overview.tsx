@@ -33,10 +33,10 @@ import { useUploadFlow } from '../state/useUploadFlow'
 import type { Sentiment } from '../types/api'
 
 const SENTIMENT_META: Record<Sentiment, { label: string; color: string }> = {
-  positive: { label: 'Positive 正面', color: '#16a34a' },
-  negative: { label: 'Negative 负面', color: '#dc2626' },
-  neutral: { label: 'Neutral 中性', color: '#94a3b8' },
-  conflict: { label: 'Conflict 冲突', color: '#7c3aed' },
+  positive: { label: 'Positive 正面', color: '#4f8068' },
+  negative: { label: 'Negative 负面', color: '#b45b56' },
+  neutral: { label: 'Neutral 中性', color: '#98a1a4' },
+  conflict: { label: 'Conflict 冲突', color: '#7a6f96' },
 }
 
 const TOP_ASPECT_LIMIT = 12
@@ -309,18 +309,18 @@ export default function Overview() {
                           layout="vertical"
                           margin={{ top: 4, right: 24, bottom: 4, left: 4 }}
                         >
-                          <CartesianGrid horizontal={false} stroke="#e5e9f0" />
+                          <CartesianGrid horizontal={false} stroke="#e7eaec" />
                           <XAxis
                             type="number"
                             domain={[0, 1]}
                             tickFormatter={(value: number) => `${Math.round(value * 100)}%`}
-                            tick={{ fontSize: 11, fill: '#8b96a7' }}
+                            tick={{ fontSize: 11, fill: '#858d92' }}
                           />
                           <YAxis
                             type="category"
                             dataKey="name"
                             width={104}
-                            tick={{ fontSize: 11, fill: '#5a6678' }}
+                            tick={{ fontSize: 11, fill: '#6b757a' }}
                           />
                           <Tooltip
                             formatter={(value: number) => `${(Number(value) * 100).toFixed(1)}%`}

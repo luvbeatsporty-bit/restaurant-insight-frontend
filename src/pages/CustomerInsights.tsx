@@ -282,13 +282,13 @@ export default function CustomerInsights() {
             <div className="ci-chart">
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={chartData} margin={{ top: 4, right: 16, bottom: 4, left: 4 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e5e9f0" />
-                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#5a6678' }} interval={0} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#8b96a7' }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e7eaec" />
+                  <XAxis dataKey="label" tick={{ fontSize: 10, fill: '#6b757a' }} interval={0} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#858d92' }} />
                   <Tooltip formatter={(value: number) => `${value} 条评论`} />
                   <Bar dataKey="count" radius={[4, 4, 0, 0]} barSize={36}>
                     {chartData.map((entry) => (
-                      <Cell key={entry.key} fill={entry.key === 'mixed_sentiment' ? '#d97706' : '#3b82f6'} />
+                      <Cell key={entry.key} fill={entry.key === 'mixed_sentiment' ? '#a8803f' : '#78918c'} />
                     ))}
                   </Bar>
                 </BarChart>
