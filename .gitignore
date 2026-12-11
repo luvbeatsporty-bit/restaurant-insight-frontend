@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.local
+.vite/
+.DS_Store
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Generated from vite.config.ts by tsc -b
+vite.config.js
+vite.config.d.ts
+
+# Environment files
+.env
+.env.*
+!.env.example

@@ -1,0 +1,46 @@
+{
+  "name": "restaurant-insight-frontend",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b --pretty false",
+    "test:stats": "node --experimental-strip-types --test tests/overviewStats.test.ts",
+    "test:reviews": "node --experimental-strip-types --test tests/reviewFilters.test.ts",
+    "test:alerts": "node --experimental-strip-types --test tests/issueAlerts.test.ts",
+    "test:aspects": "node --experimental-strip-types --test tests/aspectAnalysisStats.test.ts",
+    "test:actions": "node --experimental-strip-types --test tests/actionTaskRules.test.ts",
+    "test:actions:store": "node --experimental-strip-types --test tests/actionTaskStore.test.ts",
+    "test:reports": "node --experimental-strip-types --test tests/reportStats.test.ts",
+    "test:insights": "node --experimental-strip-types --test tests/customerInsightsStats.test.ts",
+    "test:data": "node --experimental-strip-types --test tests/csvPreview.test.ts",
+    "test:batches": "node --experimental-strip-types --test tests/batchManagement.test.ts",
+    "test:upload": "node --experimental-strip-types --test tests/dataUploadFlow.test.ts",
+    "verify:reviews": "node --experimental-strip-types tests/verify_review_filters.mjs",
+    "verify:aspects": "node --experimental-strip-types tests/verify_aspect_analysis.mjs",
+    "verify:alerts": "node --experimental-strip-types tests/verify_issue_alerts.mjs",
+    "verify:overview": "node --experimental-strip-types tests/verify_overview_stats.mjs",
+    "verify:actions": "node --experimental-strip-types tests/verify_action_tasks.mjs",
+    "verify:reports": "node --experimental-strip-types tests/verify_reports.mjs",
+    "verify:insights": "node --experimental-strip-types tests/verify_customer_insights.mjs",
+    "verify:data": "node --experimental-strip-types tests/verify_data_management.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5173"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^2.13.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  }
+}
