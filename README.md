@@ -1,86 +1,86 @@
 # Restaurant Insight
 
-An AI-powered restaurant review intelligence platform that helps restaurant managers analyze customer reviews, identify recurring issues, understand dining experiences, and manage improvement actions.
+一个由 AI 驱动的餐厅评论智能分析平台，帮助餐厅管理者分析顾客评论、识别反复出现的问题、理解用餐体验，并管理改进行动。
 
-> **Note:** This repository contains the **frontend only**. The interface talks to a separate FastAPI backend that performs CSV processing and real NLP model inference. Downloading this frontend alone will **not** perform AI review analysis — a running backend and model are required (see [Backend Requirements](#7-backend-requirements)).
-
----
-
-## 1. Overview
-
-Restaurant Insight turns raw restaurant reviews into structured, actionable feedback. It extracts aspect terms (e.g. food, service, waiting time) and their sentiment from each review, then presents the results through eight focused modules — from high-level overviews to issue alerts and improvement task tracking.
-
-The platform is designed for restaurant managers and restaurant operations. The model was trained on restaurant reviews and is intended for **English** customer feedback. It is a **local-first**, research-grade project: data and inference stay on the machine where the backend runs, and there is no cloud service, account system, or multi-user collaboration API.
+> **注意：** 本仓库**仅包含前端**。界面会与一个独立的 FastAPI 后端通信，由后端执行 CSV 处理和真实的 NLP 模型推理。仅下载本前端**无法**进行 AI 评论分析 —— 需要运行中的后端和模型（参见[后端要求](#7-后端要求)）。
 
 ---
 
-## 2. Key Features
+## 1. 项目概述
 
-Eight modules, each available as a route in the single-page application:
+Restaurant Insight 将原始餐厅评论转化为结构化、可执行的反馈。它从每条评论中抽取方面词（Aspect Terms，例如 food、service、waiting time）及其情感，然后通过八个专注的模块呈现结果 —— 从高层概览到问题告警和改进任务跟踪。
 
-| Module | Route | What it does |
+该平台面向餐厅管理者和餐厅运营人员。模型基于餐厅评论训练，适用于**英文**顾客反馈。这是一个**本地优先（local-first）**、研究性质的项目：数据和推理都保留在运行后端的机器上，没有云服务、账户体系或多用户协作 API。
+
+---
+
+## 2. 核心功能
+
+共八个模块，每个模块在单页应用中都有对应的路由：
+
+| 模块 | 路由 | 功能说明 |
 |---|---|---|
-| **Overview** | `/` | Aggregated view of reviews, aspect instances, and sentiment distribution for the selected batch. |
-| **Aspect Analysis** | `/aspects` | Aspect-term aggregation and positive/negative ranking. |
-| **Review Explorer** | `/reviews` | Browse original reviews with filtering and search by sentiment / aspect. |
-| **Customer Insights** | `/customers` | Review-level sentiment patterns and aspect co-occurrence, with traceable evidence. |
-| **Issue Alerts** | `/alerts` | Alerts for recurring negative feedback that may need attention. |
-| **Action Tracking** | `/actions` | Create and track improvement tasks (owner, priority, status, resolution). |
-| **Reports** | `/reports` | Report generation and PDF export via the browser print dialog. |
-| **Data Management** | `/data` | CSV upload, preview, model analysis, and batch history management. |
+| **Overview** | `/` | 所选批次的评论、方面实例和情感分布的汇总视图。 |
+| **Aspect Analysis** | `/aspects` | 方面词聚合及正面/负面排序。 |
+| **Review Explorer** | `/reviews` | 浏览原始评论，支持按情感/方面筛选和搜索。 |
+| **Customer Insights** | `/customers` | 评论级别的情感模式与方面共现分析，并提供可追溯的证据。 |
+| **Issue Alerts** | `/alerts` | 针对可能需要关注的反复出现的负面反馈发出告警。 |
+| **Action Tracking** | `/actions` | 创建并跟踪改进任务（负责人、优先级、状态、解决方案）。 |
+| **Reports** | `/reports` | 生成报告，并通过浏览器打印对话框导出 PDF。 |
+| **Data Management** | `/data` | CSV 上传、预览、模型分析与批次历史管理。 |
 
-All figures shown in the UI are computed from real backend results for a selected `batch_id`; task and alert statuses are stored locally in the browser.
+界面中显示的所有数值均基于所选 `batch_id` 的真实后端结果计算得出；任务和告警状态存储在浏览器本地。
 
 ---
 
-## Product Screenshots
+## 产品截图
 
-All screenshots below are captured from a real analyzed batch (30 demo restaurant reviews) processed by the FastAPI backend with the TAG-BERT model — no mock interfaces or generated images.
+以下所有截图均来自真实分析批次（30 条演示餐厅评论），由 FastAPI 后端使用 TAG-BERT 模型处理得到 —— 并非模拟界面或生成图片。
 
 <table>
 <tr>
-<td align="center" width="50%"><strong>Overview</strong><br><img src="docs/screenshots/overview.png" alt="Overview" width="440"><br><em>Aggregated KPIs and sentiment distribution for the current batch.</em></td>
-<td align="center" width="50%"><strong>Aspect Analysis</strong><br><img src="docs/screenshots/aspect-analysis.png" alt="Aspect Analysis" width="440"><br><em>Aspect ranking with positive / negative sentiment breakdown.</em></td>
+<td align="center" width="50%"><strong>Overview</strong><br><img src="docs/screenshots/overview.png" alt="Overview" width="440"><br><em>当前批次的汇总 KPI 与情感分布。</em></td>
+<td align="center" width="50%"><strong>Aspect Analysis</strong><br><img src="docs/screenshots/aspect-analysis.png" alt="Aspect Analysis" width="440"><br><em>方面排序及正面/负面情感拆分。</em></td>
 </tr>
 <tr>
-<td align="center" width="50%"><strong>Review Explorer</strong><br><img src="docs/screenshots/review-explorer.png" alt="Review Explorer" width="440"><br><em>Browse original reviews with sentiment and aspect tags.</em></td>
-<td align="center" width="50%"><strong>Issue Alerts</strong><br><img src="docs/screenshots/issue-alerts.png" alt="Issue Alerts" width="440"><br><em>Recurring negative feedback grouped into attention-worthy issues.</em></td>
+<td align="center" width="50%"><strong>Review Explorer</strong><br><img src="docs/screenshots/review-explorer.png" alt="Review Explorer" width="440"><br><em>浏览带有情感和方面标签的原始评论。</em></td>
+<td align="center" width="50%"><strong>Issue Alerts</strong><br><img src="docs/screenshots/issue-alerts.png" alt="Issue Alerts" width="440"><br><em>将反复出现的负面反馈归集为值得关注的问题。</em></td>
 </tr>
 <tr>
-<td align="center" width="50%"><strong>Action Tracking</strong><br><img src="docs/screenshots/action-tracking.png" alt="Action Tracking" width="440"><br><em>Create and track improvement tasks locally in the browser.</em></td>
-<td align="center" width="50%"><strong>Reports</strong><br><img src="docs/screenshots/reports.png" alt="Reports" width="440"><br><em>Generate and export an insight report as PDF.</em></td>
+<td align="center" width="50%"><strong>Action Tracking</strong><br><img src="docs/screenshots/action-tracking.png" alt="Action Tracking" width="440"><br><em>在浏览器本地创建并跟踪改进任务。</em></td>
+<td align="center" width="50%"><strong>Reports</strong><br><img src="docs/screenshots/reports.png" alt="Reports" width="440"><br><em>生成分析洞察报告并导出为 PDF。</em></td>
 </tr>
 <tr>
-<td align="center" width="50%"><strong>Aspect Summary</strong><br><img src="docs/screenshots/overview-aspect-summary.png" alt="Aspect Summary" width="440"><br><em>Per-aspect review counts and sentiment ratios at a glance.</em></td>
-<td align="center" width="50%"><strong>Sentiment Distribution</strong><br><img src="docs/screenshots/aspect-sentiment-distribution.png" alt="Sentiment Distribution" width="440"><br><em>Positive / negative share across all extracted aspects.</em></td>
+<td align="center" width="50%"><strong>Aspect Summary</strong><br><img src="docs/screenshots/overview-aspect-summary.png" alt="Aspect Summary" width="440"><br><em>各方面的评论数量与情感比例一览。</em></td>
+<td align="center" width="50%"><strong>Sentiment Distribution</strong><br><img src="docs/screenshots/aspect-sentiment-distribution.png" alt="Sentiment Distribution" width="440"><br><em>所有抽取方面的正面/负面占比。</em></td>
 </tr>
 <tr>
-<td align="center" width="50%"><strong>Alerts &amp; Batches</strong><br><img src="docs/screenshots/overview-alerts-and-batches.png" alt="Alerts and Batches" width="440"><br><em>Top recurring issues and the recent analysis batch history.</em></td>
-<td align="center" width="50%"><strong>Top Feedback</strong><br><img src="docs/screenshots/aspect-feedback-highlights.png" alt="Top Feedback" width="440"><br><em>Highest-ranked positive and negative aspects side by side.</em></td>
+<td align="center" width="50%"><strong>Alerts &amp; Batches</strong><br><img src="docs/screenshots/overview-alerts-and-batches.png" alt="Alerts and Batches" width="440"><br><em>最常出现的问题及近期分析批次历史。</em></td>
+<td align="center" width="50%"><strong>Top Feedback</strong><br><img src="docs/screenshots/aspect-feedback-highlights.png" alt="Top Feedback" width="440"><br><em>排名最高的正面与负面方面并列展示。</em></td>
 </tr>
 <tr>
-<td align="center" width="50%"><strong>Aspect Filter</strong><br><img src="docs/screenshots/review-explorer-aspect-filter.png" alt="Aspect Filter" width="440"><br><em>Filter the review list by aspect and sentiment.</em></td>
+<td align="center" width="50%"><strong>Aspect Filter</strong><br><img src="docs/screenshots/review-explorer-aspect-filter.png" alt="Aspect Filter" width="440"><br><em>按方面和情感筛选评论列表。</em></td>
 <td align="center" width="50%"></td>
 </tr>
 </table>
 
 ---
 
-## 3. Technology Stack
+## 3. 技术栈
 
-- **Frontend:** React 18, TypeScript, Vite, plain CSS
-- **Charts:** Recharts
-- **Icons:** lucide-react
-- **Routing:** React Router
-- **Testing:** Node.js built-in test runner (with TypeScript type stripping)
+- **前端：** React 18、TypeScript、Vite、原生 CSS
+- **图表：** Recharts
+- **图标：** lucide-react
+- **路由：** React Router
+- **测试：** Node.js 内置测试运行器（配合 TypeScript 类型剥离）
 
-No UI component framework is used; styling is written in plain CSS.
+未使用 UI 组件框架；样式全部使用原生 CSS 编写。
 
 ---
 
-## 4. Architecture
+## 4. 系统架构
 
-The system is split into three layers:
+系统分为三层：
 
 ```
 ┌──────────────┐   HTTP /api    ┌────────────────┐   inference   ┌────────────────────┐
@@ -90,15 +90,15 @@ The system is split into three layers:
 └──────────────┘   JSON         └────────────────┘   results     └────────────────────┘
 ```
 
-- **Frontend (this repository):** React + TypeScript + Vite, served on port `5173`. It renders the UI and calls the backend through a single `/api` client. During development, Vite proxies `/api` to the backend at `http://127.0.0.1:8000` (configurable via the `RI_BACKEND_URL` environment variable).
-- **Backend (separate):** Python + FastAPI on port `8000`. It handles CSV parsing/validation, stores uploaded files and result JSON locally, exposes the REST API, and calls the NLP model for real inference.
-- **NLP Model (separate):** A frozen TAG-BERT / BERT-based aspect-based sentiment analysis (ABSA) model. It extracts aspect terms and predicts sentiment; it is loaded read-only by the backend and is **not** included in this repository.
+- **前端（本仓库）：** React + TypeScript + Vite，运行在 `5173` 端口。它负责渲染界面，并通过统一的 `/api` 客户端调用后端。开发环境下，Vite 会将 `/api` 代理到 `http://127.0.0.1:8000` 的后端（可通过 `RI_BACKEND_URL` 环境变量配置）。
+- **后端（独立）：** Python + FastAPI，运行在 `8000` 端口。它负责 CSV 解析与校验、在本地存储上传文件和结果 JSON、提供 REST API，并调用 NLP 模型执行真实推理。
+- **NLP 模型（独立）：** 一个冻结的、基于 TAG-BERT / BERT 的方面级情感分析（Aspect-Based Sentiment Analysis，ABSA）模型。它负责抽取方面词并预测情感；由后端以只读方式加载，**不**包含在本仓库中。
 
-The frontend does **not** contain the backend, the model, or any model weights. It cannot perform sentiment analysis on its own.
+前端**不**包含后端、模型或任何模型权重，无法单独执行情感分析。
 
 ---
 
-## 5. Project Structure
+## 5. 项目目录结构
 
 ```
 frontend/
@@ -122,9 +122,9 @@ frontend/
 
 ---
 
-## 6. Getting Started
+## 6. 快速开始
 
-Requirements: Node.js and npm.
+环境要求：Node.js 和 npm。
 
 ```bash
 # Install dependencies
@@ -134,7 +134,7 @@ npm install
 npm run dev
 ```
 
-Other useful commands:
+其他常用命令：
 
 ```bash
 npm run typecheck   # TypeScript type check
@@ -142,46 +142,46 @@ npm run build       # Production build (tsc -b && vite build)
 npm run preview     # Preview the production build locally
 ```
 
-Opening the frontend alone will show the interface, but data-dependent pages require the backend. To run the full analysis flow, start the FastAPI backend and load the model as described below, then open `http://127.0.0.1:5173/data` to upload a CSV.
+单独打开前端可以看到界面，但依赖数据的页面需要后端支持。要运行完整的分析流程，请按下文所述启动 FastAPI 后端并加载模型，然后打开 `http://127.0.0.1:5173/data` 上传 CSV。
 
-> Do not open `index.html` directly via `file://`. The app must be served through Vite so that ES modules and `/api` requests resolve correctly.
-
----
-
-## 7. Backend Requirements
-
-This frontend depends on a separately running backend. To use the real analysis features you need:
-
-- A **FastAPI backend** exposing the REST API under `/api` (health, upload, analyze, jobs, stats, reviews, report export), listening on port `8000`.
-- A **frozen TAG-BERT / BERT-based ABSA model** loaded by the backend for aspect extraction and sentiment prediction.
-- A local CSV upload and result storage directory managed by the backend.
-
-The backend and model are **not part of this repository** and must be obtained and configured separately. If the backend is not running, the frontend will still load but pages will report that the service is unavailable. All data and inference remain local to the machine running the backend; there is no cloud storage or account system.
+> 请勿通过 `file://` 直接打开 `index.html`。应用必须通过 Vite 提供服务，以便 ES modules 和 `/api` 请求能够正确解析。
 
 ---
 
-## 8. Current Limitations
+## 7. 后端要求
 
-Please interpret the results with the following boundaries in mind:
+本前端依赖单独运行的后端。要使用真实的分析功能，需要：
 
-- The system is primarily built for **English restaurant reviews**; other languages are not validated.
-- The model **does not output confidence scores** — no probability values are shown.
-- The **Conflict** sentiment class has limited reliability and is **not** used as a dependable alert signal.
-- Long reviews may be **truncated at `max_length=128`**, so later aspect terms may be missed.
-- Aspect terms are free-text extracted by the model, not a fixed category taxonomy; category mapping is approximate.
-- This is **not a deployed cloud, multi-user SaaS**. Batch history, tasks, and alert statuses live in the current browser's local storage; there is no account system or multi-user sync.
-- The backend provides no batch-list, batch-delete, or raw-CSV download API; removing a batch locally does not delete server-side files.
+- 一个 **FastAPI 后端**，在 `/api` 下提供 REST API（健康检查、上传、分析、任务、统计、评论、报告导出），监听 `8000` 端口。
+- 由后端加载的**冻结的 TAG-BERT / BERT 系 ABSA 模型**，用于方面抽取和情感预测。
+- 由后端管理的本地 CSV 上传与结果存储目录。
+
+后端和模型**不属于本仓库**，需要单独获取和配置。如果后端未运行，前端仍能加载，但页面会提示服务不可用。所有数据和推理都保留在运行后端的本机上；没有云存储或账户体系。
 
 ---
 
-## 9. Future Improvements
+## 8. 当前限制
 
-Ideas for future work (not yet implemented):
+请在以下边界范围内解读结果：
 
-- Code-split the production bundle to reduce the main chunk size.
-- Improve aspect category mapping beyond approximate rules.
-- Add clearer validation and error messages for malformed CSV files.
-- Explore deployment options for a hosted, multi-user version with proper authentication and storage.
-- Evaluate the model on additional languages and domains.
+- 系统主要面向**英文餐厅评论**；其他语言未经验证。
+- 模型**不输出置信度分数** —— 不显示概率值。
+- **Conflict** 情感类别的可靠性有限，**不**作为可靠的告警信号。
+- 长评论可能会在 `max_length=128` 处**被截断**，因此可能遗漏后面的方面词。
+- 方面词由模型以自由文本形式抽取，并非固定的类别体系；类别映射仅为近似结果。
+- 本项目**不是已部署的云端多用户 SaaS**。批次历史、任务和告警状态保存在当前浏览器的 localStorage 中；没有账户体系或多用户同步。
+- 后端未提供批次列表、批次删除或原始 CSV 下载 API；在本地移除批次不会删除服务端文件。
 
-No public deployment URL or hosted demo is currently available.
+---
+
+## 9. 未来改进
+
+后续工作思路（尚未实现）：
+
+- 对生产构建进行代码分割，减小主 chunk 体积。
+- 改进方面类别映射，不再依赖近似规则。
+- 针对格式错误的 CSV 文件，提供更清晰的校验和错误提示。
+- 探索托管版、多用户版本的部署方案，并配备完善的认证与存储能力。
+- 在更多语言和领域上评估模型。
+
+目前没有公开部署地址或线上演示。
